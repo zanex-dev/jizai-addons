@@ -25,7 +25,7 @@ After connecting the model tool, ask your assistant “Use jizai_models to count
 Install the chosen wheel in the environment that runs Jizaihou, then restart the host. The ZIP packages above work independently of these two wheels.
 
 - [Model Observer 0.1.0](https://raw.githubusercontent.com/zanex-dev/jizai-addons/main/downloads/jizai_model_observer-0.1.0-py3-none-any.whl) adds the `model_snapshot` command and the `jizai-models snapshot --json` CLI. [Source and tests](plugins/jizai-model-observer)
-- [Connection Keepalive 0.1.0](https://raw.githubusercontent.com/zanex-dev/jizai-addons/main/downloads/jizai_keepalive-0.1.0-py3-none-any.whl) provides an idle probe policy. **Jizaihou v0.10.0 loads the plugin but lacks the controls to use it.** Check `jizai ui --help` for `--cdp-reuse` (browser) or `jizai run watch --help` for `--hold-s` (JRP). [Usage and tests](plugins/jizai-keepalive)
+- [Connection Keepalive 0.1.0](https://raw.githubusercontent.com/zanex-dev/jizai-addons/main/downloads/jizai_keepalive-0.1.0-py3-none-any.whl) provides idle probes for browser connections and JRP event subscriptions. Use the [Jizaihou main branch](https://github.com/zanex-dev/jizaihou). The `v0.10.0` tag predates the controls. Look for `--cdp-reuse` in `jizai ui --help` or `--hold-s` in `jizai run watch --help`. [Setup](https://github.com/zanex-dev/jizaihou/blob/main/docs/connection_keepalive.md#开始使用) · [Source and tests](plugins/jizai-keepalive)
 
 ```powershell
 python -m pip install --no-deps .\jizai_model_observer-0.1.0-py3-none-any.whl

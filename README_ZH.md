@@ -25,7 +25,7 @@
 已安装自在法的用户还可以在同一 Python 环境中安装 wheel。把下方命令中的文件名换成下载的插件文件名，安装后重启自在法。上面的 ZIP 可以独立于这两个 wheel 使用。
 
 - [模型观察 0.1.0](https://raw.githubusercontent.com/zanex-dev/jizai-addons/main/downloads/jizai_model_observer-0.1.0-py3-none-any.whl) 增加 `model_snapshot` 命令和 `jizai-models snapshot --json` 命令行入口。[源码和测试](plugins/jizai-model-observer)
-- [长连接保活 0.1.0](https://raw.githubusercontent.com/zanex-dev/jizai-addons/main/downloads/jizai_keepalive-0.1.0-py3-none-any.whl) 提供空闲探测策略。**自在法 v0.10.0 只能加载插件，尚无保活入口。** 浏览器保活需在 `jizai ui --help` 中看到 `--cdp-reuse`，JRP 保活需在 `jizai run watch --help` 中看到 `--hold-s`。[用法和测试](plugins/jizai-keepalive)
+- [长连接保活 0.1.0](https://raw.githubusercontent.com/zanex-dev/jizai-addons/main/downloads/jizai_keepalive-0.1.0-py3-none-any.whl) 为浏览器连接和 JRP 事件订阅提供空闲探测策略。请使用[自在法 main 源码](https://github.com/zanex-dev/jizaihou/blob/main/README_ZH.md)，`v0.10.0` 标签尚未包含保活入口。浏览器保活需要 `jizai ui --cdp-reuse`，JRP 订阅可设置 `jizai run watch --hold-s`。[安装和使用](https://github.com/zanex-dev/jizaihou/blob/main/docs/connection_keepalive.md#开始使用) · [插件源码和测试](plugins/jizai-keepalive)
 
 ```powershell
 python -m pip install --no-deps .\jizai_model_observer-0.1.0-py3-none-any.whl
