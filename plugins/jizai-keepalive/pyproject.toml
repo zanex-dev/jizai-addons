@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+license = "PolyForm-Noncommercial-1.0.0"
+license-files = ["NOTICE"]
+authors = [{ name = "zanex-dev" }]
+name = "jizai-keepalive"
+version = "0.1.0"
+description = "Optional idle probe policy for Jizaihou connections"
+requires-python = ">=3.15"
+readme = "README.md"
+dependencies = []
+
+[project.entry-points."jizaihou.plugins"]
+connection_keepalive = "jizai_keepalive:create_plugin"
+
+[tool.setuptools]
+packages = ["jizai_keepalive"]
+
+[project.urls]
+Homepage = "https://github.com/zanex-dev/jizai-addons"
+Repository = "https://github.com/zanex-dev/jizai-addons"
+Author = "https://github.com/zanex-dev"

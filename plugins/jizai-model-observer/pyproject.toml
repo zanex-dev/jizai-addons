@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+license = "PolyForm-Noncommercial-1.0.0"
+license-files = ["NOTICE"]
+authors = [{ name = "zanex-dev" }]
+name = "jizai-model-observer"
+version = "0.1.0"
+description = "Read-only local model diagnostics for Jizaihou"
+requires-python = ">=3.15"
+dependencies = ["jizaihou"]
+
+[project.scripts]
+jizai-models = "jizai_model_observer.cli:main"
+
+[project.entry-points."jizaihou.plugins"]
+model_observer = "jizai_model_observer.plugin:create_plugin"
+
+[tool.setuptools]
+packages = ["jizai_model_observer"]
+
+[project.urls]
+Homepage = "https://github.com/zanex-dev/jizai-addons"
+Repository = "https://github.com/zanex-dev/jizai-addons"
+Author = "https://github.com/zanex-dev"
