@@ -1,7 +1,7 @@
 import tomllib
 import unittest
 from pathlib import Path
-from unittest.mock import Mock
+from unittest.mock import Mock, call
 from jizai_keepalive import create_plugin, plan
 
 
@@ -12,7 +12,12 @@ class PolicyTests(unittest.TestCase):
                          'jizai_keepalive:create_plugin')
         ctx = Mock()
         create_plugin().setup(ctx)
-        ctx.register_command.assert_called_once_with('connection.keepalive.plan', plan)
+        self.assertEqual(ctx.register_command.call_count, 2)
+        self.assertEqual(ctx.register_command.call_args_list[0], call('connection.keepalive.plan', plan))
+        name, read_skill = ctx.register_command.call_args_list[1].args
+        self.assertEqual(name, 'connection.keepalive.browser_skill')
+        skill = Path(__file__).parents[1]/'jizai_keepalive/skills/jizai-browser/SKILL.md'
+        self.assertEqual(read_skill(), skill.read_text(encoding='utf-8'))
 
     def test_delays(self):
         for q,b,m,a,d in [(29,False,0,'wait',1),(30,False,0,'probe',0),

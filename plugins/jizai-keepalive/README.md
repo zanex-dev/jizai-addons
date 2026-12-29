@@ -1,4 +1,8 @@
-# 自在法长连接保活
+# 自在法长连接保活与浏览器操作
+
+0.2.0 将[浏览器子技能](jizai_keepalive/skills/jizai-browser/SKILL.md)和保活策略打入同一个 wheel。使用支持 `include_skill` 的完整自在法 MCP，在 `jizai_cdp_targets(status_only=true, include_skill=true)` 中同时取回当前任务状态和操作说明。普通状态查询不读取技能文件，也不会新建连接。
+
+`keepalive_available` 表示策略已加载。连接就绪后，`keepalive_active=true` 且 `remaining_s` 为正才表示正在保活。连接复用、开窗、切页和后台操作由宿主执行。老版宿主仍可使用原有的保活策略。Codex 和 Antigravity 需分别启用 `mcp --cdp-reuse`，各自使用自己的连接。
 
 > **先确认宿主支持。** 公开版自在法 v0.10.0 能加载插件，但还没有调用保活策略的入口。请检查 `jizai ui --help` 是否列出 `--cdp-reuse`（浏览器），或 `jizai run watch --help` 是否列出 `--hold-s`（JRP）。只需核对你要使用的那一项。
 

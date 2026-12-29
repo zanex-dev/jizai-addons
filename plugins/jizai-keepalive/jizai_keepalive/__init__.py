@@ -1,4 +1,4 @@
-"""Stateless idle policy. Timers and connections belong to the host."""
+"""Idle policy and optional browser skill. The host owns timers and connections."""
 import math
 
 
@@ -16,11 +16,19 @@ def plan(*, quiet_s: float, busy: bool, misses: int) -> dict:
     return dict(action="probe", after_s=0, timeout_s=5)
 
 
+def browser_skill() -> str:
+    """Read the packaged workflow only on explicit request."""
+    from importlib.resources import files
+
+    return files(__package__).joinpath("skills", "jizai-browser", "SKILL.md").read_text(encoding="utf-8")
+
+
 class Keepalive:
     name = "connection_keepalive"
 
     def setup(self, ctx):
         ctx.register_command("connection.keepalive.plan", plan)
+        ctx.register_command("connection.keepalive.browser_skill", browser_skill)
 
 
 def create_plugin():

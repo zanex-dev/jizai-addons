@@ -1,6 +1,6 @@
 # Jizaihou Add-ons
 
-<p align="center"><strong>English</strong> · <a href="README_ZH.md">简体中文</a></p>
+<p align="center"><strong>English</strong> · <a href="README_ZH.md">简体中文</a> · <a href="CHANGELOG.md">Changelog</a></p>
 
 Optional tools for [Jizaihou](https://github.com/zanex-dev/jizaihou). To inspect local activity in Codex or Antigravity, download the first ZIP and enable only the tools you want.
 
@@ -25,7 +25,7 @@ After connecting the model tool, ask your assistant “Use jizai_models to count
 Install the chosen wheel in the environment that runs Jizaihou, then restart the host. The ZIP packages above work independently of these two wheels.
 
 - [Model Observer 0.1.0](https://raw.githubusercontent.com/zanex-dev/jizai-addons/main/downloads/jizai_model_observer-0.1.0-py3-none-any.whl) adds the `model_snapshot` command and the `jizai-models snapshot --json` CLI. [Source and tests](plugins/jizai-model-observer)
-- [Connection Keepalive 0.1.0](https://raw.githubusercontent.com/zanex-dev/jizai-addons/main/downloads/jizai_keepalive-0.1.0-py3-none-any.whl) provides idle probes for browser connections and JRP event subscriptions. Use the [Jizaihou main branch](https://github.com/zanex-dev/jizaihou). The `v0.10.0` tag predates the controls. Look for `--cdp-reuse` in `jizai ui --help` or `--hold-s` in `jizai run watch --help`. [Setup](https://github.com/zanex-dev/jizaihou/blob/main/docs/connection_keepalive.md#开始使用) · [Source and tests](plugins/jizai-keepalive)
+- [Connection Keepalive and browser skill 0.2.0](downloads/jizai_keepalive-0.2.0-py3-none-any.whl) provides idle probes for browser and JRP sessions. With `mcp --cdp-reuse` and a host that supports `include_skill`, request `jizai_cdp_targets(status_only=true, include_skill=true)` for the [browser workflow](plugins/jizai-keepalive/jizai_keepalive/skills/jizai-browser/SKILL.md) and current hold status. Older hosts with `--hold-s` or `--cdp-reuse` can still use the idle policy. [Setup](https://github.com/zanex-dev/jizaihou/blob/main/docs/connection_keepalive.md#开始使用) · [Source and tests](plugins/jizai-keepalive) · [0.1.0](downloads/jizai_keepalive-0.1.0-py3-none-any.whl)
 
 ```powershell
 python -m pip install --no-deps .\jizai_model_observer-0.1.0-py3-none-any.whl

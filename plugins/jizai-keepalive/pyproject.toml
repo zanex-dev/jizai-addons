@@ -7,8 +7,8 @@ license = "PolyForm-Noncommercial-1.0.0"
 license-files = ["NOTICE"]
 authors = [{ name = "zanex-dev" }]
 name = "jizai-keepalive"
-version = "0.1.0"
-description = "Optional idle probe policy for Jizaihou connections"
+version = "0.2.0"
+description = "Idle probe policy and browser skill for Jizaihou"
 requires-python = ">=3.15"
 readme = "README.md"
 dependencies = []
@@ -17,7 +17,11 @@ dependencies = []
 connection_keepalive = "jizai_keepalive:create_plugin"
 
 [tool.setuptools]
+include-package-data = false
 packages = ["jizai_keepalive"]
+
+[tool.setuptools.package-data]
+jizai_keepalive = ["skills/jizai-browser/SKILL.md"]
 
 [project.urls]
 Homepage = "https://github.com/zanex-dev/jizai-addons"

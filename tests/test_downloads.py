@@ -6,6 +6,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import tomllib
 import unittest
 from io import BytesIO
 from pathlib import Path
@@ -34,6 +35,14 @@ class DownloadTests(unittest.TestCase):
                         if entry.endswith((".pyz", ".whl")):
                             with ZipFile(BytesIO(archive.read(entry))) as inner:
                                 self.assertIsNone(inner.testzip())
+
+    def test_keepalive_wheel_includes_browser_skill(self):
+        source = ROOT / "plugins/jizai-keepalive"
+        version = tomllib.loads((source / "pyproject.toml").read_text("utf-8"))["project"]["version"]
+        with ZipFile(DOWNLOADS / f"jizai_keepalive-{version}-py3-none-any.whl") as wheel:
+            for file in ("jizai_keepalive/__init__.py", "jizai_keepalive/skills/jizai-browser/SKILL.md"):
+                self.assertEqual(wheel.read(file).decode().splitlines(), (source / file).read_text("utf-8").splitlines())
+            self.assertFalse(any("_versions" in name for name in wheel.namelist()))
 
     def test_model_reader_matches_the_source(self):
         module = "jizai_model_observer/codex.py"
